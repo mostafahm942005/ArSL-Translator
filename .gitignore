@@ -216,3 +216,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local ArSL data, models and device recordings
+models/
+artifacts/
+design_backups/
+dataset/
+data/
+images_after/
+*.sqlite*
+*.npz
+*.task
+*.bin
+*.zip
+*.wav
+*.mp4
+*.webm
+*.csv
+!results/per_class.csv
+!results/thresholds.csv
+.env.*
+*.pem
+node_modules/
+Thumbs.db
+.DS_Store

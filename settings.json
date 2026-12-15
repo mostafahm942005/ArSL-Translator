@@ -1,0 +1,6 @@
+{
+  "hold_ms": 500, "release_ms": 300, "camera_threshold": 0.85,
+  "speech_start_ms": 250, "silence_end_ms": 800,
+  "letter_ms": 850, "word_pause_ms": 420,
+  "articles": {"المدرسة": 0}, "variants": {}
+}

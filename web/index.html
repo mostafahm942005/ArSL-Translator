@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تهجئة · الحروف العربية</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="palm" viewBox="0 0 32 32"><path d="M8 18V9a2 2 0 0 1 4 0v5V5a2 2 0 0 1 4 0v9V4a2 2 0 0 1 4 0v10-7a2 2 0 0 1 4 0v11l2-3a2.2 2.2 0 0 1 3.6 2.4l-4.4 8a9 9 0 0 1-8 4.6H16a8 8 0 0 1-8-8z"/><path d="M21 18a6 6 0 0 0-5 5M3 9a17 17 0 0 0 0 11"/></symbol>
+  <symbol id="microphone" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.8"/><path d="m8.5 14 2.5 2.5 4.8-5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="enter" viewBox="0 0 24 24"><path d="M20 5v7a2 2 0 0 1-2 2H4m5-5-5 5 5 5"/></symbol>
+  <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.7"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 .8 6"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <h1><svg><use href="#palm"/></svg>تهجئة</h1>
+  <nav aria-label="أدوات التطبيق">
+    <button class="tab active" data-panel="spell" aria-pressed="true"><svg><use href="#microphone"/></svg>النص والصوت</button>
+    <button class="tab" data-panel="camera" aria-pressed="false"><svg><use href="#video"/></svg>الكاميرا</button>
+    <button class="tab" data-panel="review" aria-pressed="false"><svg><use href="#list"/></svg>مراجعة الإشارات</button>
+  </nav>
+  <button id="theme" aria-label="تفعيل الوضع الداكن"><svg class="moon"><use href="#moon"/></svg><svg class="sun"><use href="#sun"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="grid">
+    <div class="stack">
+      <section id="spell" class="panel">
+        <h2><svg><use href="#microphone"/></svg>النص والصوت</h2>
+        <label for="text">اكتب نصًا عربيًا أو استخدم الميكروفون</label>
+        <textarea id="text" rows="3" placeholder="مثال: سارة"></textarea>
+        <div class="controls">
+          <button class="primary" id="submit" title="اضغط Enter للعرض">اعرض بالإشارة<svg><use href="#enter"/></svg></button>
+          <button id="mic"><svg><use href="#microphone"/></svg><span data-label>بدء الإملاء</span></button>
+          <button id="clear">مسح</button>
+        </div>
+        <p id="speechState" role="status"></p><p id="problem" role="status"></p>
+        <div id="fix" hidden>
+          <label for="replacement">تهجئة بديلة للحرف المحدد (للعرض فقط)</label>
+          <input id="replacement" type="text" dir="rtl">
+          <button id="applyFix">استخدم التهجئة</button>
+        </div>
+      </section>
+      <section id="camera" class="panel" hidden>
+        <h2><svg><use href="#video"/></svg>الكاميرا إلى نص</h2>
+        <div class="videoBox">
+          <svg><use href="#video"/></svg><video id="feed" autoplay playsinline muted></video>
+          <span id="candidate">—</span>
+        </div>
+        <div class="controls"><button class="primary" id="cam"><svg><use href="#video"/></svg><span data-label>تشغيل الكاميرا</span></button><p id="camStatus" role="status"></p></div>
+        <label for="camText">النص الناتج</label><textarea id="camText" rows="2"></textarea>
+        <div class="controls"><button id="space">مسافة</button><button id="del">حذف آخر حرف</button><button id="erase">مسح النص</button></div>
+      </section>
+      <section id="review" class="panel" hidden>
+        <h2><svg><use href="#list"/></svg>مراجعة إشارات اليد</h2>
+        <label for="letterChoice">الحرف أو المجموعة</label><select id="letterChoice"></select>
+        <label for="poseChoice">نموذج اليد المستخرج من صورة التدريب</label><select id="poseChoice"></select>
+        <p id="poseSource" dir="auto"></p>
+        <button id="savePose" class="primary">استخدم هذا النموذج</button><p id="reviewMsg" role="status"></p>
+      </section>
+    </div>
+    <section class="panel stage">
+      <div class="stageHead"><h2>اليد ثلاثية الأبعاد</h2><small id="stageLabel">وضع الراحة</small></div>
+      <div class="view"><canvas id="hand" aria-label="يد متحركة تعرض تهجئة النص"></canvas></div>
+      <div id="highlight" aria-live="off"></div>
+      <div class="controls">
+        <button id="stop"><svg><use href="#square"/></svg>إيقاف</button>
+        <button id="replay"><svg><use href="#again"/></svg>إعادة العرض</button>
+        <label class="inline" for="speed">السرعة</label>
+        <select id="speed" dir="ltr"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+      </div>
+    </section>
+  </div>
+  <p id="setup" role="status"></p>
+</main>
+<dialog id="blind">
+  <div class="stageHead"><h2>اختبار الإشارات</h2><span id="blindCount"></span></div>
+  <canvas id="blindHand" aria-label="إشارة مجهولة للمراجعة"></canvas>
+  <label for="guess">ما الحرف أو المجموعة التي رأيتها؟</label><input id="guess" dir="rtl" autocomplete="off">
+  <div class="controls"><button id="nextBlind" class="primary">حفظ والانتقال</button><button id="closeBlind">إغلاق</button></div>
+  <pre id="blindResults" dir="rtl"></pre>
+</dialog>
+<script src="/core.js"></script><script src="/hand.js"></script><script src="/mic.js"></script><script src="/app.js"></script>
+</body></html>
